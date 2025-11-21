@@ -1,0 +1,58 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<center>
+    
+
+    <div class="app-container">
+
+    <div class="weather-header">
+        <h1>Skyly</h1>
+        <p>Check live weather instantly!</p>
+    </div>
+    
+
+    <!-- Search Box -->
+    <form class="search-box" action="">
+        {% csrf_token %}
+        <!-- <label for="">Enter city name </label> -->
+        <input type="text" name="cityname" placeholder="Search city...">
+        <input type="submit" value="Go">
+    </form>
+
+    <!-- Weather Data -->
+    {% if data %}
+    <div class="main-weather-card">
+
+        <!-- Weather icon -->
+        <img src="https://openweathermap.org/img/wn/{{ data.weather.0.icon }}@2x.png" alt="Weather Icon">
+
+        <h2>{{ data.name }}, {{ data.sys.country }}</h2>
+
+        <div class="temperature">
+            <div>{{ data.main.temp }}°K </div><br>
+            <div class="temp-minmax">{{ data.main.temp_min }}°K /
+            {{ data.main.temp_max }}°K</div>
+        </div>
+
+        <div class="description">
+            {{ data.weather.0.description|title }}
+        </div>
+    </div>
+
+    <div class="details-card">
+        <div>Humidity: {{ data.main.humidity }}%</div>
+        <div>Wind: {{ data.wind.speed }} m/s</div>
+        <div>Pressure: {{ data.main.pressure }} hPa</div>
+        <div>Directions: {{ data.wind.deg }}</div>
+        <div>cloudiness: {{ data.clouds.all }}</div>
+        <div>Visibility: {{ data.visibility }} meters</div>
+        <div>TimeZone: {{ data.timezone }}</div>
+
+    </div>
+    {% endif %}
+
+</div>
+
+</center>
+{% endblock content %}

@@ -1,0 +1,203 @@
+/* ---------------- GLOBAL ---------------- */
+body {
+    background: linear-gradient(135deg, #a8d8ff, #dff6ff);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+
+/* Center container */
+.app-container {
+    width: 100%;
+    max-width: 900px;  /* Wider = stays desktop-ish after search */
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* ---------------- HEADER ---------------- */
+.weather-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.weather-header h1 {
+    font-size: 40px;
+    letter-spacing: 2px;
+
+    /* gradient text */
+    background: linear-gradient(45deg, #004aad, #009efd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* fallback for browsers */
+    background-clip: text;
+    color: transparent;
+}
+
+.weather-header p {
+    font-size: 16px;
+    color: #003566;
+}
+
+/* ---------------- SEARCH BOX ---------------- */
+
+/* Fix alignment + responsiveness */
+.search-box {
+    display: flex;
+    flex-wrap: wrap;     /* mobile support */
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+/* Align label properly */
+.search-box label {
+    min-width: 130px;    /* keeps alignment neat */
+    text-align: right;
+    font-weight: 600;
+    color: #003566;
+}
+
+/* Text input responsive */
+.search-box input[type="text"] {
+    flex: 1 1 260px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #7abdfa;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+/* Button */
+.search-box input[type="submit"] {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #0284c7;
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.search-box input[type="submit"]:hover {
+    background: #0369a1;
+}
+
+/* Mobile: stack everything cleanly */
+@media (max-width: 520px) {
+    .search-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box label {
+        min-width: 0;
+        width: 100%;
+        text-align: left;
+    }
+
+    .search-box input[type="text"],
+    .search-box input[type="submit"] {
+        width: 100%;
+    }
+}
+
+/* ---------------- MAIN WEATHER CARD ---------------- */
+.main-weather-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    color: #003566;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    margin-bottom: 20px;
+    animation: slideUp 0.8s ease;
+}
+
+.main-weather-card img {
+    width: 120px;
+}
+
+.temperature {
+    font-size: 34px;
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+.temp-main {
+    font-size: 48px;      
+    font-weight: 700;
+    display: block;
+}
+
+.temp-minmax {
+    font-size: 18px;   
+    opacity: 0.7;         
+    margin-top: -5px;     
+    display: block;
+}
+
+.description {
+    margin-top: 10px;
+    font-size: 18px;
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+}
+
+/* ---------------- DETAILS CARD ---------------- */
+.details-card {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 20px;
+
+    color: #003566;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.details-card div {
+    background: rgba(255, 255, 255, 0.45);
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 768px) {
+    .details-card {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .details-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes slideUp {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
